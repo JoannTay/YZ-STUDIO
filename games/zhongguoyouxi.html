@@ -132,6 +132,33 @@
   ]
 }
 </script>
+<style>
+.more-games{padding-top:0;padding-bottom:48px}
+.more-games h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.more-games .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.mg{background:var(--card);border:2px solid var(--ink);border-radius:18px;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink);scroll-margin-top:90px;overflow:hidden}
+.mg summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.mg summary::-webkit-details-marker{display:none}
+.mg summary::after,.mg summary::before{display:none!important;content:none!important}
+.mg summary img{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--ink);flex:none}
+.mg summary b{display:block;font-size:16px;font-weight:900}
+.mg summary small{font-size:12.5px;color:var(--muted)}
+.mg summary .tx{flex:1;min-width:0}
+.mg summary .ar{flex:none;font-size:13px;font-weight:800;background:var(--paper-2);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.mg[open] summary .ar{background:var(--ink);color:#fff}
+.mg summary .ar::after{content:'看价格 ▾'}
+.mg[open] summary .ar::after{content:'收起 ▴'}
+.mg-body{border-top:1.5px dashed var(--paper-3);padding:14px;background:var(--paper-2)}
+.tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:720px){.tp-grid{grid-template-columns:repeat(5,1fr)}}
+.tp-grid div{background:#fff;border:1px solid var(--paper-3);border-radius:12px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.tp-grid b{font-size:15px;font-weight:800;line-height:1.3}
+.tp-grid span{font-size:11.5px;color:var(--muted)}
+.tp-grid em{font-style:normal;font-size:14px;font-weight:800;color:var(--red-deep);border-top:1px dashed var(--paper-3);margin-top:4px;padding-top:4px}
+.tp-grid em.ask{color:var(--muted);font-weight:700;font-size:12.5px}
+.mg-note{font-size:12px;color:var(--muted);margin:10px 0 12px;text-align:center}
+.mg-order{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:11px}
+</style>
 </head>
 <body>
 
@@ -169,7 +196,7 @@
         <h1>其他中国手游充值（国服游戏 · 马币付款）</h1>
         <p class="stock">● 长期有货</p>
         <p class="lead" style="margin-top:12px;font-size:15px">
-          马来西亚、新加坡玩家专用的穿越火线、暗区突围、燕云十六声、第五人格、逆水寒、极品飞车集结等国服游戏代充，马币付款。扫码代充，不需要你的账号密码。
+          马来西亚、新加坡玩家专用的穿越火线、暗区突围、燕云十六声、第五人格、逆水寒、极品飞车集结、欢乐斗地主、龙息：神寂、航海王：壮志雄心等国服游戏代充，马币付款。扫码代充，不需要你的账号密码。
         </p>
 
         <div class="selector">
@@ -205,6 +232,38 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- ============ 其他游戏价格表（点开才展开） ============ -->
+<section class="more-games">
+  <div class="wrap">
+    <h2>更多游戏价格表</h2>
+    <p class="sub">点游戏名展开价格。</p>
+    <details class="mg" id="doudizhu">
+      <summary><img src="../image/huanledoudizhu.png" alt="欢乐斗地主" loading="lazy"><span class="tx"><b>欢乐斗地主</b><small>¥3 – ¥200 · 钻石</small></span><span class="ar"></span></summary>
+      <div class="mg-body">
+        <div class="tp-grid"><div><b>30</b><span>钻石 · ¥3</span><em class="ask">问客服</em></div><div><b>100</b><span>钻石 · ¥10</span><em class="ask">问客服</em></div><div><b>200</b><span>钻石 · ¥20</span><em class="ask">问客服</em></div><div><b>500</b><span>钻石 · ¥50</span><em>RM35</em></div><div><b>1000</b><span>钻石 · ¥100</span><em class="ask">问客服</em></div><div><b>2000</b><span>钻石 · ¥200</span><em class="ask">问客服</em></div></div>
+        <p class="mg-note">人民币面额 · 微信区 · 安卓。「问客服」的档位由客服报价，价格随汇率浮动，以下单报价为准。</p>
+        <a class="mg-order" href="../price.html#order-doudizhu">下单 欢乐斗地主</a>
+      </div>
+    </details>
+    <details class="mg" id="longxi">
+      <summary><img src="../image/longxishenji.png" alt="龙息：神寂" loading="lazy"><span class="tx"><b>龙息：神寂</b><small>¥6 – ¥6480 · 龙晶石</small></span><span class="ar"></span></summary>
+      <div class="mg-body">
+        <div class="tp-grid"><div><b>60</b><span>龙晶石 · ¥6</span><em>RM4</em></div><div><b>300</b><span>龙晶石 · ¥30</span><em>RM21</em></div><div><b>680</b><span>龙晶石 · ¥68</span><em>RM46</em></div><div><b>1280</b><span>龙晶石 · ¥128</span><em>RM85</em></div><div><b>3280</b><span>龙晶石 · ¥328</span><em>RM219</em></div><div><b>6480</b><span>龙晶石 · ¥648</span><em>RM425</em></div><div><b>12800</b><span>龙晶石 · ¥1280</span><em class="ask">问客服</em></div><div><b>32800</b><span>龙晶石 · ¥3280</span><em class="ask">问客服</em></div><div><b>64800</b><span>龙晶石 · ¥6480</span><em class="ask">问客服</em></div></div>
+        <p class="mg-note">人民币面额 · 微信区 · 安卓。「问客服」的档位由客服报价，价格随汇率浮动，以下单报价为准。</p>
+        <a class="mg-order" href="../price.html#order-longxi">下单 龙息：神寂</a>
+      </div>
+    </details>
+    <details class="mg" id="hanghaiwang">
+      <summary><img src="../image/hanghaiwang.png" alt="航海王：壮志雄心" loading="lazy"><span class="tx"><b>航海王：壮志雄心</b><small>¥6 – ¥1999 · 钻石</small></span><span class="ar"></span></summary>
+      <div class="mg-body">
+        <div class="tp-grid"><div><b>60</b><span>钻石 · ¥6</span><em>RM4</em></div><div><b>180</b><span>钻石 · ¥18</span><em>RM13</em></div><div><b>500</b><span>钻石 · ¥50</span><em>RM35</em></div><div><b>980</b><span>钻石 · ¥98</span><em>RM67</em></div><div><b>1280</b><span>钻石 · ¥128</span><em>RM85</em></div><div><b>1980</b><span>钻石 · ¥198</span><em>RM133</em></div><div><b>3280</b><span>钻石 · ¥328</span><em>RM219</em></div><div><b>6480</b><span>钻石 · ¥648</span><em>RM425</em></div><div><b>19990</b><span>钻石 · ¥1999</span><em class="ask">问客服</em></div></div>
+        <p class="mg-note">人民币面额 · 微信区 · 安卓。「问客服」的档位由客服报价，价格随汇率浮动，以下单报价为准。</p>
+        <a class="mg-order" href="../price.html#order-hanghaiwang">下单 航海王：壮志雄心</a>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -469,6 +528,11 @@ document.querySelectorAll('.tabs-lite button').forEach(function(t){
     document.getElementById(t.getAttribute('aria-controls')).hidden = false;
   });
 });
+</script>
+<script>
+// zhongguoyouxi.html#longxi：自动展开对应游戏的价格表
+(function(){ var d = location.hash && document.getElementById(location.hash.slice(1));
+  if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } })();
 </script>
 </body>
 </html>

@@ -77,19 +77,6 @@ a{color:inherit}
 .none p{color:var(--muted);font-size:14px;margin-bottom:16px}
 .none a{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 18px}
 .card{scroll-margin-top:130px}
-/* 没有价格图的游戏：直接列出档位 */
-.tp{background:var(--paper-2);min-height:100%;display:flex;flex-direction:column;padding:16px;gap:12px}
-.tp-head{display:flex;align-items:center;gap:12px}
-.tp-head img{width:52px;height:52px;border-radius:13px;border:1.5px solid var(--ink)}
-.tp-head b{display:block;font-size:16px;font-weight:900}
-.tp-head small{font-size:12px;color:var(--muted)}
-.tp-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
-.tp-grid div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
-.tp-grid b{font-size:15px;font-weight:800;line-height:1.3}
-.tp-grid span{font-size:11.5px;color:var(--muted)}
-.tp-grid em{font-style:normal;font-size:14px;font-weight:800;color:var(--red-deep);border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}
-.tp-grid em.ask{color:var(--muted);font-weight:700;font-size:12.5px}
-.tp-note{font-size:11.5px;color:var(--muted);text-align:center}
 
 /* header */
 .head{padding:40px 0 8px}
@@ -290,7 +277,7 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
 <script>
 // 顺序 = 热门程度。要调整顺序，直接移动这里的行即可。
 /* 价格（改价格只改这里，要和 games/ 里各页面的价格一致）
-   u = 单位写法；p = 安卓价格 {档位: RM}，null = 问客服；没有 img 的游戏直接列出档位（c = 游戏货币名，r = 每 1 元换多少）；k = 搜索关键词；both:true 表示安卓、iOS 同价（两个都能选）；没有 both 的游戏：安卓公开价，iOS 选档位后问客服；card:true 只限 iOS，不用选系统，否则 iOS 走客服报价；h = 有「腾讯健康系统限制处理」 */
+   hide:true = 不放在价格页（价格表在 games/zhongguoyouxi.html），只给下单弹窗用；u = 单位写法；p = 安卓价格 {档位: RM}，null = 问客服；没有 img 的游戏直接列出档位（c = 游戏货币名，r = 每 1 元换多少）；k = 搜索关键词；both:true 表示安卓、iOS 同价（两个都能选）；没有 both 的游戏：安卓公开价，iOS 选档位后问客服；card:true 只限 iOS，不用选系统，否则 iOS 走客服报价；h = 有「腾讯健康系统限制处理」 */
 const HEALTH = 10;
 const GAMES = [
   { id:'wangzhe', k:'wangzhe wzry honor of kings 王者',     name:'王者荣耀',     tag:'安卓', hot:true, img:'01-wangzhe.png',     icon:'wangzherongyao.png', page:'wangzherongyao', u:'点券', h:true,
@@ -306,11 +293,11 @@ const GAMES = [
     p:{10:7.30, 20:14.50, 30:21.20, 50:34.50, 68:46.05, 88:59.25, 100:67.95, 200:135.05, 300:200.05, 648:430.05} },
   { id:'wanxiangqi', k:'wanxiangqi 万象棋 自走棋',  name:'王者万象棋',   tag:'安卓', img:'13-wanxiangqi.png',  icon:'wangzhewanxiangqi.png', page:'wangzhewanxiangqi', u:'¥', h:true,
     p:{6:4, 30:23, 68:46, 128:85, 198:133, 328:219, 648:425} },
-  { id:'doudizhu',    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
+  { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
     p:{3:null, 10:null, 20:null, 50:35, 100:null, 200:null} },
-  { id:'longxi',      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.png', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
+  { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.png', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
     p:{6:4, 30:21, 68:46, 128:85, 328:219, 648:425, 1280:null, 3280:null, 6480:null} },
-  { id:'hanghaiwang', name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
+  { id:'hanghaiwang', hide:true, name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
     p:{6:4, 18:13, 50:35, 98:67, 128:85, 198:133, 328:219, 648:425, 1999:null} },
   { id:'zhongguo', k:'其他 穿越火线 cf 暗区突围 第五人格 燕云 逆水寒 极品飞车',    name:'其他中国游戏', tag:'安卓', img:'11-zhongguo.png',    icon:'logo-192.webp',      page:'zhongguoyouxi', u:'¥', h:true, askGame:true,
     p:{6:4, 18:13, 30:21, 50:35, 98:67, 118:80, 198:133, 328:219, 648:425} },
@@ -326,15 +313,9 @@ const GAMES = [
 const WA = 'https://wa.me/60108326759?text=';
 const grid = document.getElementById('grid'), chips = document.getElementById('chips');
 function money(v){ return Number.isInteger(v) ? String(v) : v.toFixed(2); }
-function tierPanel(g){
-  return `<div class="tp">
-    <div class="tp-head"><img src="image/${g.icon}" alt="${g.name}" loading="lazy"><div><b>${g.name}</b><small>人民币面额 · 微信区 · ${g.tag}</small></div></div>
-    <div class="tp-grid">${Object.entries(g.p).map(([d, v]) => `<div><b>${d * g.r}</b><span>${g.c} · ¥${d}</span>${v == null ? '<em class="ask">问客服</em>' : `<em>RM${money(v)}</em>`}</div>`).join('')}</div>
-    <p class="tp-note">${Object.values(g.p).includes(null) ? '「问客服」的档位，点下单后客服报价。' : ''}价格随汇率浮动，以下单报价为准。</p>
-  </div>`;
-}
 
-GAMES.forEach((g, i) => {
+const SHOWN = GAMES.filter(g => !g.hide);
+SHOWN.forEach((g, i) => {
   const msg = encodeURIComponent(`你好，我想充值 ${g.name}（${g.tag}）`);
   grid.insertAdjacentHTML('beforeend', `
     <article class="card" id="${g.id}">
@@ -346,7 +327,7 @@ GAMES.forEach((g, i) => {
       ${g.img ? `<button class="shot" type="button" aria-label="放大 ${g.name} 价格表">
         <img src="image/price/${g.img}?v=20261127" alt="${g.name} ${g.tag} 充值价格表" loading="${i < 2 ? 'eager' : 'lazy'}"
              onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'图片待上传'}))">
-      </button>` : tierPanel(g)}
+      </button>` : ''}
       <div class="card-foot"><a class="order" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener" aria-label="下单 ${g.name}">下单</a></div>
     </article>`);
   chips.insertAdjacentHTML('beforeend', `<a href="#${g.id}">${g.name}</a>`);
@@ -359,7 +340,7 @@ const none = document.getElementById('none');
 const norm = t => t.toLowerCase().replace(/[\s：:·]/g, '');
 function doFind(){
   const q = norm(find.value); let n = 0;
-  GAMES.forEach(g => {
+  SHOWN.forEach(g => {
     const hit = !q || norm(g.name + (g.k || '') + g.tag).includes(q);
     document.getElementById(g.id).hidden = !hit;
     chips.querySelector(`a[href="#${g.id}"]`).hidden = !hit;
@@ -369,8 +350,12 @@ function doFind(){
   findN.textContent = q ? `找到 ${n} 个` : '';
   none.hidden = !q || n > 0;
   if (q && !n) {
-    none.querySelector('b').textContent = `找不到「${find.value.trim()}」？`;
-    none.querySelector('a').href = WA + encodeURIComponent(`你好，我想充值 ${find.value.trim()}`);
+    const other = GAMES.find(g => g.hide && norm(g.name + (g.k || '')).includes(q));
+    none.querySelector('b').textContent = other ? `${other.name} 的价格在「其他中国游戏」页面` : `找不到「${find.value.trim()}」？`;
+    none.querySelector('p').textContent = other ? '点下面的按钮查看价格表和下单。' : '可能我们还没放上价格表，直接问客服就好，几乎所有中国区游戏都能充。';
+    const a = none.querySelector('a');
+    if (other) { a.href = `games/zhongguoyouxi.html#${other.id}`; a.removeAttribute('target'); a.textContent = `查看 ${other.name} 价格`; }
+    else { a.href = WA + encodeURIComponent(`你好，我想充值 ${find.value.trim()}`); a.target = '_blank'; a.textContent = 'WhatsApp 问客服'; }
   }
 }
 find.addEventListener('input', doFind);
