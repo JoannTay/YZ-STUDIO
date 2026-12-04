@@ -206,19 +206,21 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
 /* 价格图下面的「更多商品」：卡片拉成同高，左右两张对齐 */
 .card{display:flex;flex-direction:column}
 .card[hidden]{display:none}
-.extra{flex:1;display:flex;flex-direction:column;margin:14px 16px 0;padding:12px;background:var(--paper-2);border-radius:14px}
-.extra-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:10px}
+.extra{flex:1;display:flex;flex-direction:column;margin:14px 16px 0}
+.extra-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:4px}
 .extra-t span{font-size:11.5px;font-weight:600;color:var(--muted-2)}
-.xts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.xt{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1.5px solid var(--line-2);border-radius:12px;padding:9px 11px;
-  display:flex;flex-direction:column;gap:5px;color:var(--ink);transition:.15s}
-.xt:last-child:nth-child(odd){grid-column:1/-1}
-.xt:hover{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
-.xt b{font-size:13.5px;font-weight:800;line-height:1.35}
-.xt span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+/* 菜单清单：一行一个商品，名字在左，标签 + 价钱在右，点一下直接下单 */
+.xts{display:flex;flex-direction:column}
+.xt{font:inherit;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px dashed var(--line-2);border-radius:0;
+  padding:9px 4px;display:flex;align-items:center;gap:8px;width:100%;color:var(--ink);transition:background .15s}
+.xt:last-child{border-bottom:0}
+.xt:hover{background:var(--paper-2)}
+.xt::after{content:'›';flex:none;color:var(--muted-2);font-size:18px;font-weight:700;line-height:1}
+.xt b{flex:1;font-size:14px;font-weight:700;line-height:1.35}
+.xt span{flex:none;display:flex;align-items:center;gap:8px}
 .xt em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);background:var(--paper-2);border-radius:6px;padding:0 6px;white-space:nowrap}
 .xt em.ds{background:var(--red-soft);color:var(--red-deep)}
-.xt i{font-style:normal;font-weight:900;font-size:15px;color:var(--gold);white-space:nowrap;margin-left:auto}
+.xt i{font-style:normal;font-weight:900;font-size:15px;color:var(--gold);white-space:nowrap;min-width:46px;text-align:right}
 .extra-none{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;color:var(--muted);line-height:1.6}
 .extra-none b{color:var(--ink);font-size:13.5px}
 .extra-more{margin-top:auto;padding-top:12px;font-size:12px;color:var(--muted-2);text-align:center}
@@ -322,6 +324,9 @@ const GAMES = [
       {k:'gaiming',   n:'改名卡',             v:8,   m:'代送', s:'both'},
       {k:'zhouxiang', n:'精英周享卡（¥6）',   v:4,   m:'代充', s:'android'},
       {k:'tequan',    n:'精英特权卡（¥18）',  v:13,  m:'代充', s:'android'} ] },
+  { id:'ios', k:'apple gift card 苹果卡 礼品卡 itunes',         name:'iOS 苹果卡',   tag:'iOS',  img:'12-ios-apple.png',   icon:'apple-gift-card.png', page:'apple-gift-card', u:'元', card:true,
+    extras:[{k:'phone', label:'要中国手机号（一次验证）', n:'拿中国手机号验证码（一次）', price:13.5}, {k:'realname', label:'需要实名', n:'苹果实名（一次）', price:10}],
+    p:{10:7.30, 20:14.50, 30:21.20, 50:34.50, 68:46.05, 88:59.25, 100:67.95, 200:135.05, 300:200.05, 648:430.05} },
   { id:'huoying', k:'huoying naruto 忍者 豪华版 传说版',     name:'火影忍者',     tag:'安卓', hot:true, img:'04-huoying.png',     icon:'huoyingrenzhe.png',  page:'huoyingrenzhe', u:'¥', h:true,
     p:{6:4, 18:13, 25:18, 50:35, 98:67, 168:113, 198:133, 328:219, 648:425},
     items:[
@@ -331,9 +336,6 @@ const GAMES = [
     p:{6:4, 10:8, 30:23, 68:46, 128:85, 198:133, 328:219, 648:425},
     items:[
       {k:'xianxing', n:'先行卡（¥18）', v:13, m:'代充', s:'both'} ] },
-  { id:'ios', k:'apple gift card 苹果卡 礼品卡 itunes',         name:'iOS 苹果卡',   tag:'iOS',  img:'12-ios-apple.png',   icon:'apple-gift-card.png', page:'apple-gift-card', u:'元', card:true,
-    extras:[{k:'phone', label:'要中国手机号（一次验证）', n:'拿中国手机号验证码（一次）', price:13.5}, {k:'realname', label:'需要实名', n:'苹果实名（一次）', price:10}],
-    p:{10:7.30, 20:14.50, 30:21.20, 50:34.50, 68:46.05, 88:59.25, 100:67.95, 200:135.05, 300:200.05, 648:430.05} },
   { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
     p:{3:null, 10:null, 20:null, 50:35, 100:null, 200:null} },
   { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.png', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
