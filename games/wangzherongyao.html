@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>王者荣耀充值（安卓&苹果）点券代充价格｜YZ Studio 马来西亚</title>
-<meta name="description" content="王者荣耀国服点券代充，马币付款。10点券RM1起，6480点券RM425。微信区/QQ区皆可，好友代付不需账号密码，营业时间内5-15分钟到账。另提供腾讯健康系统限制处理（RM10）。YZ Studio，SSM NS0267249-H。">
+<meta name="description" content="王者荣耀国服点券代充，马币付款。60点券RM4起，6480点券RM425。微信区/QQ区皆可，好友代付不需账号密码，营业时间内5-15分钟到账。另提供腾讯健康系统限制处理（RM10）。YZ Studio，SSM NS0267249-H。">
 <meta name="keywords" content="王者荣耀充值,王者荣耀点券马币,王者荣耀代充马来西亚,王者荣耀国服充值,微信区QQ区点券">
 <link rel="canonical" href="https://yzstudio.com.my/games/wangzherongyao.html">
 <meta property="og:url" content="https://yzstudio.com.my/games/wangzherongyao.html">
@@ -104,8 +104,7 @@
 
           <div class="label">面额 <span>Denomination</span></div>
           <div class="opts denoms" id="denomOpts">
-            <button class="opt" type="button" data-d="10" aria-pressed="true">10 点券</button>
-            <button class="opt" type="button" data-d="60" aria-pressed="false">60 点券</button>
+            <button class="opt" type="button" data-d="60" aria-pressed="true">60 点券</button>
             <button class="opt" type="button" data-d="180" aria-pressed="false">180 点券</button>
             <button class="opt" type="button" data-d="300" aria-pressed="false">300 点券</button>
             <button class="opt" type="button" data-d="680" aria-pressed="false">680 点券</button>
@@ -118,8 +117,8 @@
 
           <div class="pricebox">
             <div class="row">
-              <span class="sel" id="selText">安卓 · 10 点券</span>
-              <span class="amt" id="priceText"><small>RM</small>1</span>
+              <span class="sel" id="selText">安卓 · 60 点券</span>
+              <span class="amt" id="priceText"><small>RM</small>4</span>
             </div>
             <p class="hint" id="priceHint">参考价，随人民币汇率与官方活动浮动。下单前我们会在 WhatsApp 给你当下的确认报价。</p>
             <a class="btn wa" id="orderBtn" href="#" target="_blank" rel="noopener">WhatsApp 下单</a>
@@ -308,7 +307,7 @@
 <script>
 /* ---------- 价格表（改价格只改这里） ---------- */
 var PRICES = {
-  android: {10:1, 60:4, 180:13, 300:21, 680:46, 1180:80, 1980:133, 3480:230, 6480:425},
+  android: {60:4, 180:13, 300:21, 680:46, 1180:80, 1980:133, 3480:230, 6480:425},
   ios: null   /* iOS 暂无固定价目，走客服报价 */
 };
 
@@ -316,7 +315,7 @@ var PRICES = {
 var ADDON = { health: {label: "腾讯健康系统限制处理", price: 10} };
 
 var WA = "https://wa.me/60108326759?text=";
-var sys = "android", denom = "10";
+var sys = "android", denom = "60";
 
 var sysOpts   = document.getElementById('sysOpts');
 var denomOpts = document.getElementById('denomOpts');

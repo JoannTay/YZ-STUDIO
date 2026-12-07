@@ -313,11 +313,11 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
 const HEALTH = 10;
 const GAMES = [
   { id:'wangzhe', k:'wangzhe wzry honor of kings 王者 改名卡 代送',     name:'王者荣耀',     tag:'安卓', hot:true, img:'01-wangzhe.png',     icon:'wangzherongyao.png', page:'wangzherongyao', u:'点券', h:true,
-    p:{10:1, 60:4, 180:13, 300:21, 680:46, 1180:80, 1980:133, 3480:230, 6480:425},
+    p:{60:4, 180:13, 300:21, 680:46, 1180:80, 1980:133, 3480:230, 6480:425}, limits:{60:1},
     items:[
       {k:'gaiming', n:'改名卡', v:7, m:'代送', s:'both'} ] },
   { id:'heping', k:'heping pubg 吃鸡 game for peace 手册 改名卡 周享卡 特权卡 代送',      name:'和平精英',     tag:'安卓', hot:true, img:'02-heping.png',      icon:'hepingjingying.png', page:'hepingjingying', u:'点券', h:true,
-    p:{10:1, 60:4, 316:21, 718:46, 1368:85, 2118:133, 3548:219, 7048:425},
+    p:{60:4, 316:21, 718:46, 1368:85, 2118:133, 3548:219, 7048:425}, limits:{60:1},
     items:[
       {k:'shouce',    n:'和平手册（普通版）', v:42,  m:'代送', s:'both'},
       {k:'shouce-hh', n:'豪华版手册',         v:113, m:'代送', s:'both'},
@@ -494,7 +494,7 @@ function drawSheet(){
   h += `<div class="${ready ? '' : 'locked'}"><div class="sheet-lbl">${needSys ? '② ' : ''}${g.card ? '面额' : '金额'}<span class="multi-tip">可多选</span></div>`;
   h += `<div class="amts${other ? ' locked' : ''}">` + Object.entries(g.p).map(([d, v]) =>
       `<button type="button" data-d="${d}" aria-pressed="${st.q[d] > 0}">${st.q[d] > 1 ? `<i>×${st.q[d]}</i>` : ''}<b>${tierLabel(g, d)}</b><span>${iosAsk ? '问客服' : rmOr(v)}</span></button>`).join('') + `</div>`;
-  if (picked.length && !other) h += `<div class="picked">` + picked.map(d => `<div><b>${tierLabel(g, d)}</b><button type="button" data-dec="${d}" aria-label="减少">−</button><span>${st.q[d]}</span><button type="button" data-inc="${d}" aria-label="增加">+</button><em>${iosAsk || g.p[d] == null ? '问客服' : 'RM' + fmt(g.p[d] * st.q[d])}</em></div>`).join('') + `</div>`;
+  if (picked.length && !other) h += `<div class="picked">` + picked.map(d => `<div><b>${tierLabel(g, d)}</b><button type="button" data-dec="${d}" aria-label="减少">−</button><span>${st.q[d]}</span><button type="button" data-inc="${d}" aria-label="增加"${g.limits && g.limits[d] && st.q[d] >= g.limits[d] ? " disabled" : ""}>+</button><em>${iosAsk || g.p[d] == null ? '问客服' : 'RM' + fmt(g.p[d] * st.q[d])}</em></div>`).join('') + `</div>`;
   const itemsOn = (g.items || []).filter(x => st.it[x.k]);
   if (g.items) h += `<div class="sheet-lbl">更多商品<span class="multi-tip">可多选</span></div><div class="amts items${other ? ' locked' : ''}">` + g.items.map(x => { const no = x.s === 'android' && st.sys === 'ios';
       return `<button type="button" data-it="${x.k}" aria-pressed="${!!st.it[x.k]}"${no ? ' disabled' : ''}><b>${x.n}</b><span>${no ? '只限安卓' : 'RM' + fmt(x.v)}</span><small>${x.m} · ${x.s === 'both' ? '安卓 / iOS' : '只限安卓'}</small></button>`; }).join('') + `</div>`;
@@ -536,7 +536,7 @@ sheetBody.addEventListener('click', e => {
   const it = e.target.closest('[data-it]');
   if (it && !it.disabled) { const k = it.dataset.it; if (st.it[k]) delete st.it[k]; else st.it[k] = 1; drawSheet(); }
   const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
-  if (inc) { st.q[inc.dataset.inc] = Math.min(99, st.q[inc.dataset.inc] + 1); drawSheet(); }
+  if (inc) { const d = inc.dataset.inc, limit = cur.limits && cur.limits[d] || 99; st.q[d] = Math.min(limit, st.q[d] + 1); drawSheet(); }
   if (dec) { const d = dec.dataset.dec; if (--st.q[d] <= 0) delete st.q[d]; drawSheet(); }
 });
 sheetBody.addEventListener('change', e => { if (e.target.id === 'hc') { st.health = e.target.checked; drawSheet(); } if (e.target.id === 'oc') { st.other = e.target.checked; drawSheet(); } if (e.target.dataset.ex) { st.ex[e.target.dataset.ex] = e.target.checked; drawSheet(); } });
