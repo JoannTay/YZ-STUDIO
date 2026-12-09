@@ -1,15 +1,7 @@
 User-agent: *
 Allow: /
 
-# ²»ÈÃ AI ÑµÁ·ºÍÕûÕ¾×¥È¡¹¤¾ßÊÕÂ¼£¨²»Ó°Ïì Google ËÑË÷£©
-User-agent: GPTBot
-User-agent: CCBot
-User-agent: Google-Extended
-User-agent: anthropic-ai
-User-agent: ClaudeBot
-User-agent: Bytespider
-User-agent: Amazonbot
-User-agent: meta-externalagent
+# æ•´ç«™å¤åˆ¶å·¥å…·ï¼ˆé˜²ç›—ç«™ï¼Œä¸å½±å“ Google å’Œ AI æœç´¢ï¼‰
 User-agent: HTTrack
 User-agent: Wget
 User-agent: SiteSnagger
@@ -18,7 +10,7 @@ User-agent: WebZIP
 User-agent: Teleport
 Disallow: /
 
-# ¾ºÕù¶ÔÊÖ³£ÓÃµÄ SEO ·ÖÎöÅÀ³æ
+# ç«äº‰å¯¹æ‰‹å¸¸ç”¨çš„ SEO åˆ†æçˆ¬è™«
 User-agent: AhrefsBot
 User-agent: SemrushBot
 User-agent: MJ12bot

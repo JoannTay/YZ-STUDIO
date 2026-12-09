@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>YZ Studio｜价格表合集 - 王者荣耀・和平精英・火影忍者・无畏契约</title>
 <meta name="description" content="YZ Studio 全部游戏充值价格表：王者荣耀、和平精英、火影忍者、无畏契约、三角洲行动、使命召唤、蛋仔派对、QQ飞车、元梦之星、iOS 苹果卡。马币付款，WhatsApp 下单。">
+<link rel="canonical" href="https://yzstudio.com.my/price.html">
+<meta property="og:url" content="https://yzstudio.com.my/price.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YZ Studio">
 <meta property="og:title" content="YZ Studio｜价格表合集">
@@ -35,7 +37,7 @@
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:118px}
 body{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);
   font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
 
@@ -125,6 +127,9 @@ h1{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.25}
 /* 回主页 */
 .more-sec{padding:48px 0}
 .more-sec p{color:var(--muted);margin-top:8px;max-width:52ch}
+.game-links{list-style:none;padding:0;margin:16px 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.game-links a{display:block;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.game-links a:hover{border-color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btns a{flex:1 1 220px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;border-radius:14px;padding:14px 18px}
 .btn-home{background:var(--red);color:#fff}
@@ -279,6 +284,23 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
 
 <section class="more-sec">
   <div class="wrap">
+    <h2>各游戏价格详情</h2>
+    <p>每个游戏都有独立页面，写着全部面额的马币价格、充值流程和常见问题：</p>
+    <ul class="game-links">
+      <li><a href="/games/wangzherongyao.html">王者荣耀点券充值价格</a></li>
+      <li><a href="/games/hepingjingying.html">和平精英点券充值价格</a></li>
+      <li><a href="/games/huoyingrenzhe.html">火影忍者金币充值价格</a></li>
+      <li><a href="/games/wuweiqiyue.html">无畏契约点券充值价格</a></li>
+      <li><a href="/games/sanjiaozhouxingdong.html">三角洲行动三角币充值价格</a></li>
+      <li><a href="/games/codm.html">使命召唤手游 CP 点充值价格</a></li>
+      <li><a href="/games/danzaipaidui.html">蛋仔派对蛋币充值价格</a></li>
+      <li><a href="/games/qqfeiche.html">QQ飞车点券充值价格</a></li>
+      <li><a href="/games/wangzhewanxiangqi.html">王者万象棋充值价格</a></li>
+      <li><a href="/games/zhongguoyouxi.html">其他中国手游充值价格</a></li>
+      <li><a href="/games/apple-gift-card.html">中国区 Apple 礼品卡价格</a></li>
+      <li><a href="/games/alipay.html">支付宝充值（马币付款）</a></li>
+      <li><a href="/games/wechatpay.html">微信支付充值（马币付款）</a></li>
+    </ul>
     <h2>想了解更多？</h2>
     <p>主页有全部支持的游戏、充值流程和常见问题。找不到你玩的游戏，也可以直接 WhatsApp 问我们。</p>
     <div class="btns">
@@ -312,11 +334,11 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
    extras 里有 n 的加购项目，也会列在价格图下面 */
 const HEALTH = 10;
 const GAMES = [
-  { id:'wangzhe', k:'wangzhe wzry honor of kings 王者 改名卡 代送',     name:'王者荣耀',     tag:'安卓', hot:true, img:'01-wangzhe.png',     icon:'wangzherongyao.png', page:'wangzherongyao', u:'点券', h:true,
+  { id:'wangzhe', k:'wangzhe wzry honor of kings 王者 改名卡 代送',     name:'王者荣耀',     tag:'安卓', hot:true, img:'01-wangzhe.webp',     icon:'wangzherongyao.webp', page:'wangzherongyao', u:'点券', h:true,
     p:{60:4, 180:13, 300:21, 680:46, 1180:80, 1980:133, 3480:230, 6480:425}, limits:{60:1},
     items:[
       {k:'gaiming', n:'改名卡', v:7, m:'代送', s:'both'} ] },
-  { id:'heping', k:'heping pubg 吃鸡 game for peace 手册 改名卡 周享卡 特权卡 代送',      name:'和平精英',     tag:'安卓', hot:true, img:'02-heping.png',      icon:'hepingjingying.png', page:'hepingjingying', u:'点券', h:true,
+  { id:'heping', k:'heping pubg 吃鸡 game for peace 手册 改名卡 周享卡 特权卡 代送',      name:'和平精英',     tag:'安卓', hot:true, img:'02-heping.webp',      icon:'hepingjingying.webp', page:'hepingjingying', u:'点券', h:true,
     p:{60:4, 316:21, 718:46, 1368:85, 2118:133, 3548:219, 7048:425}, limits:{60:1},
     items:[
       {k:'shouce',    n:'和平手册（普通版）', v:42,  m:'代送', s:'both'},
@@ -324,35 +346,35 @@ const GAMES = [
       {k:'gaiming',   n:'改名卡',             v:8,   m:'代送', s:'both'},
       {k:'zhouxiang', n:'精英周享卡（¥6）',   v:5,   m:'代送', s:'both'},
       {k:'tequan',    n:'精英特权卡（¥18）',  v:15,  m:'代送', s:'both'} ] },
-  { id:'ios', k:'apple gift card 苹果卡 礼品卡 itunes',         name:'iOS 苹果卡',   tag:'iOS',  img:'12-ios-apple.png',   icon:'apple-gift-card.png', page:'apple-gift-card', u:'元', card:true,
+  { id:'ios', k:'apple gift card 苹果卡 礼品卡 itunes',         name:'iOS 苹果卡',   tag:'iOS',  img:'12-ios-apple.webp',   icon:'apple-gift-card.webp', page:'apple-gift-card', u:'元', card:true,
     extras:[{k:'phone', label:'要中国手机号（一次验证）', n:'拿中国手机号验证码（一次）', price:13.5}, {k:'realname', label:'需要实名', n:'苹果实名（一次）', price:10}],
     p:{10:7.30, 20:14.50, 30:21.20, 50:34.50, 68:46.05, 88:59.25, 100:67.95, 200:135.05, 300:200.05, 648:430.05} },
-  { id:'huoying', k:'huoying naruto 忍者 豪华版 传说版',     name:'火影忍者',     tag:'安卓', hot:true, img:'04-huoying.png',     icon:'huoyingrenzhe.png',  page:'huoyingrenzhe', u:'¥', h:true,
+  { id:'huoying', k:'huoying naruto 忍者 豪华版 传说版',     name:'火影忍者',     tag:'安卓', hot:true, img:'04-huoying.webp',     icon:'huoyingrenzhe.webp',  page:'huoyingrenzhe', u:'¥', h:true,
     p:{6:4, 18:13, 25:18, 50:35, 98:67, 168:113, 198:133, 328:219, 648:425},
     items:[
       {k:'haohua',    n:'豪华版（¥25）',          v:18,  m:'代充', s:'android'},
       {k:'chuanshuo', n:'豪华版 + 传说版（¥198）', v:133, m:'代充', s:'android'} ] },
-  { id:'wuwei', k:'wuwei valorant 瓦罗兰特 先行卡',       name:'无畏契约',     tag:'安卓 / iOS', hot:true, img:'05-wuwei.png',       icon:'wuweiqiyue.png',     page:'wuweiqiyue', u:'¥', h:true, both:true,
+  { id:'wuwei', k:'wuwei valorant 瓦罗兰特 先行卡',       name:'无畏契约',     tag:'安卓 / iOS', hot:true, img:'05-wuwei.webp',       icon:'wuweiqiyue.webp',     page:'wuweiqiyue', u:'¥', h:true, both:true,
     p:{6:4, 10:8, 30:23, 68:46, 128:85, 198:133, 328:219, 648:425},
     items:[
       {k:'xianxing', n:'先行卡（¥18）', v:13, m:'代充', s:'both'} ] },
-  { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
+  { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
     p:{3:null, 10:null, 20:null, 50:35, 100:null, 200:null} },
-  { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.png', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
+  { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
     p:{6:4, 30:21, 68:46, 128:85, 328:219, 648:425, 1280:null, 3280:null, 6480:null} },
-  { id:'hanghaiwang', hide:true, name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.png', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
+  { id:'hanghaiwang', hide:true, name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
     p:{6:4, 18:13, 50:35, 98:67, 128:85, 198:133, 328:219, 648:425, 1999:null} },
-  { id:'zhongguo', k:'其他 穿越火线 cf 暗区突围 第五人格 燕云 逆水寒 极品飞车',    name:'其他中国游戏', tag:'安卓', img:'11-zhongguo.png',    icon:'logo-192.webp',      page:'zhongguoyouxi', u:'¥', h:true, askGame:true,
+  { id:'zhongguo', k:'其他 穿越火线 cf 暗区突围 第五人格 燕云 逆水寒 极品飞车',    name:'其他中国游戏', tag:'安卓', img:'11-zhongguo.webp',    icon:'logo-192.webp',      page:'zhongguoyouxi', u:'¥', h:true, askGame:true,
     p:{6:4, 18:13, 30:21, 50:35, 98:67, 118:80, 198:133, 328:219, 648:425} },
-  { id:'wanxiangqi', fold:true, k:'wanxiangqi 万象棋 自走棋',  name:'王者万象棋',   tag:'安卓', img:'13-wanxiangqi.png',  icon:'wangzhewanxiangqi.png', page:'wangzhewanxiangqi', u:'¥', h:true,
+  { id:'wanxiangqi', fold:true, k:'wanxiangqi 万象棋 自走棋',  name:'王者万象棋',   tag:'安卓', img:'13-wanxiangqi.webp',  icon:'wangzhewanxiangqi.webp', page:'wangzhewanxiangqi', u:'¥', h:true,
     p:{6:4, 30:23, 68:46, 128:85, 198:133, 328:219, 648:425} },
-  { id:'sanjiaozhou', fold:true, k:'sanjiaozhou delta force 三角洲', name:'三角洲行动',   tag:'安卓', img:'06-sanjiaozhou.png', icon:'deltaforce.png',     page:'sanjiaozhouxingdong', u:'¥', h:true,
+  { id:'sanjiaozhou', fold:true, k:'sanjiaozhou delta force 三角洲', name:'三角洲行动',   tag:'安卓', img:'06-sanjiaozhou.webp', icon:'deltaforce.webp',     page:'sanjiaozhouxingdong', u:'¥', h:true,
     p:{6:4, 30:21, 68:46, 128:85, 328:219, 648:425} },
-  { id:'codm', fold:true, k:'codm call of duty 使命召唤',        name:'使命召唤手游', tag:'安卓', img:'07-shiming.png',     icon:'codm.png',           page:'codm', u:'¥', h:true,
+  { id:'codm', fold:true, k:'codm call of duty 使命召唤',        name:'使命召唤手游', tag:'安卓', img:'07-shiming.webp',     icon:'codm.webp',           page:'codm', u:'¥', h:true,
     p:{1:1, 6:4, 30:21, 68:46, 128:85, 198:133, 328:219, 648:425} },
-  { id:'danzai', fold:true, k:'danzai eggy party 蛋仔',      name:'蛋仔派对',     tag:'安卓', img:'08-danzai.png',      icon:'danzaipaidui.png',   page:'danzaipaidui', u:'¥',
+  { id:'danzai', fold:true, k:'danzai eggy party 蛋仔',      name:'蛋仔派对',     tag:'安卓', img:'08-danzai.webp',      icon:'danzaipaidui.webp',   page:'danzaipaidui', u:'¥',
     p:{1:1, 6:4, 30:21, 68:46, 128:85, 198:133, 328:219, 648:425} },
-  { id:'qqfeiche', fold:true, k:'qq飞车 qq speed feiche 飞车',    name:'QQ飞车',       tag:'安卓', img:'09-qqfeiche.png',    icon:'qq-speed.png',       page:'qqfeiche', u:'¥', h:true,
+  { id:'qqfeiche', fold:true, k:'qq飞车 qq speed feiche 飞车',    name:'QQ飞车',       tag:'安卓', img:'09-qqfeiche.webp',    icon:'qq-speed.webp',       page:'qqfeiche', u:'¥', h:true,
     p:{6:4, 18:13, 25:18, 50:35, 98:67, 168:113, 198:133, 328:219, 648:425} },
 ];
 const WA = 'https://wa.me/60108326759?text=';
@@ -376,7 +398,7 @@ SHOWN.forEach((g, i) => {
         <span class="tag${g.hot ? ' hot' : ''}">${g.hot ? '热门 · ' : ''}${g.tag}</span>
       </div>
       ${g.img ? `<button class="shot" type="button" aria-label="放大 ${g.name} 价格表">
-        <img src="image/price/${g.img}?v=20261127" alt="${g.name} ${g.tag} 充值价格表" loading="${i < 2 ? 'eager' : 'lazy'}"
+        <img src="image/price/${g.img}?v=20261210" alt="${g.name} ${g.tag} 充值价格表" loading="${i < 2 ? 'eager' : 'lazy'}"
              onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'图片待上传'}))">
       </button>` : ''}
       <div class="extra">${cardItems(g).length ? `<p class="extra-t">${g.items ? '更多商品' : '可加购'}<span>点一下直接下单</span></p>
@@ -424,13 +446,13 @@ find.addEventListener('input', doFind);
 find.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find.blur(); document.querySelector('.card:not([hidden]), #none:not([hidden])')?.scrollIntoView({behavior:'smooth'}); } });
 findBox.querySelector('.clr').addEventListener('click', () => { find.value = ''; doFind(); find.focus(); });
 
-// 诚信图：用主页 image/ 里的 01–10.png
+// 诚信图：用主页 image/ 里的 01–10.webp（由 _tools/make-webp.py 从 PNG 生成）
 const strip = document.getElementById('strip');
 for (let n = 1; n <= 10; n++) {
   const f = String(n).padStart(2, '0');
   strip.insertAdjacentHTML('beforeend', `
     <button class="shot" type="button" aria-label="放大成交记录截图 ${n}">
-      <img src="image/${f}.png" alt="YZ Studio 成交记录截图 ${n}" loading="lazy">
+      <img src="image/${f}.webp" alt="YZ Studio 成交记录截图 ${n}" loading="lazy">
     </button>`);
 }
 
