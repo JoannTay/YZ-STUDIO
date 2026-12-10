@@ -398,7 +398,7 @@ SHOWN.forEach((g, i) => {
         <span class="tag${g.hot ? ' hot' : ''}">${g.hot ? '热门 · ' : ''}${g.tag}</span>
       </div>
       ${g.img ? `<button class="shot" type="button" aria-label="放大 ${g.name} 价格表">
-        <img src="image/price/${g.img}?v=20261210" alt="${g.name} ${g.tag} 充值价格表" loading="${i < 2 ? 'eager' : 'lazy'}"
+        <img src="image/price/${g.img}?v=20261210" alt="${g.name}（${g.tag}）充值价格表，RM${money(Math.min(...Object.values(g.p).filter(v => v != null)))} 起" loading="${i < 2 ? 'eager' : 'lazy'}"
              onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'图片待上传'}))">
       </button>` : ''}
       <div class="extra">${cardItems(g).length ? `<p class="extra-t">${g.items ? '更多商品' : '可加购'}<span>点一下直接下单</span></p>
@@ -408,6 +408,25 @@ SHOWN.forEach((g, i) => {
     </article>`);
   chips.insertAdjacentHTML('beforeend', `<a href="#${g.id}">${g.name}</a>`);
 });
+// 给 Google 读的价格资料（不显示在页面上），直接用上面的 GAMES，改价格时会自动跟着变
+(() => {
+  const base = 'https://yzstudio.com.my/';
+  const unit = (g, d) => g.c ? `${d * g.r} ${g.c}` : g.u === '¥' ? `¥${d}` : `${d} ${g.u}`;
+  const items = SHOWN.map((g, i) => {
+    const offers = Object.entries(g.p).filter(([, v]) => v != null)
+      .map(([d, v]) => ({ '@type':'Offer', name:`${g.name} ${unit(g, d)}`, price:money(v), priceCurrency:'MYR', availability:'https://schema.org/InStock' }));
+    (g.items || []).forEach(x => offers.push({ '@type':'Offer', name:`${g.name} ${x.n}`, price:money(x.v), priceCurrency:'MYR', availability:'https://schema.org/InStock' }));
+    const ps = offers.map(o => +o.price);
+    return { '@type':'ListItem', position:i + 1, item:{
+      '@type':'Product', name:`${g.name}充值（${g.tag}）`, url:`${base}games/${g.page}.html`, image:`${base}image/${g.icon}`,
+      brand:{ '@type':'Brand', name:'YZ Studio' },
+      offers:{ '@type':'AggregateOffer', priceCurrency:'MYR', lowPrice:money(Math.min(...ps)), highPrice:money(Math.max(...ps)), offerCount:offers.length, offers } } };
+  });
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'ItemList', name:'YZ Studio 中国游戏充值价格表（马币）', itemListElement:items });
+  document.head.appendChild(s);
+})();
 grid.insertAdjacentHTML('beforeend', `<div class="none" id="none" hidden><b></b><p>可能我们还没放上价格表，直接问客服就好，几乎所有中国区游戏都能充。</p><a target="_blank" rel="noopener">WhatsApp 问客服</a></div>`);
 
 // 搜索：输入游戏名即时筛选
