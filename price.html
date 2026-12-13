@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/guard.js"></script>
+<script src="/order-mode.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -112,6 +113,9 @@ h1{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.25}
 .order{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-decoration:none;
   background:var(--green);color:#fff;font-weight:700;font-size:14.5px;border-radius:12px;padding:10px}
 .order:hover{filter:brightness(1.06)}
+.order-wa{display:block;text-align:center;margin-top:7px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.order-wa:hover{color:var(--green)}
+.sheet-sys{display:block;text-align:center;margin-top:10px;font-size:13px;font-weight:700;color:var(--green)}
 
 /* 诚信图 */
 .proof{background:var(--paper-2);border-top:1px solid var(--line);padding:48px 0 44px}
@@ -378,6 +382,13 @@ const GAMES = [
     p:{6:4, 18:13, 25:18, 50:35, 98:67, 168:113, 198:133, 328:219, 648:425} },
 ];
 const WA = 'https://wa.me/60108326759?text=';
+/* 自助下单系统：开关在 /order-mode.js（'system' 或 'whatsapp'）
+   测试用：price.html?order=wa 临时看 WhatsApp 版，price.html?order=system 临时看系统版（只影响自己）
+   SYS = 价格页游戏 → 下单系统的页面代号（order.yzstudio.com.my/buy/代号）；没列在这里的游戏照旧用 WhatsApp */
+const ORDER_URL = 'https://order.yzstudio.com.my/buy/';
+const SYS = { wangzhe:'wzry', heping:'hpjy', huoying:'hyrz', wuwei:'wwqy', sanjiaozhou:'sjz', qqfeiche:'qqfc', ios:'apple' };
+const MODE = (q => q === 'wa' || q === 'whatsapp' ? 'whatsapp' : q === 'system' ? 'system' : window.YZ_ORDER_MODE === 'system' ? 'system' : 'whatsapp')(new URLSearchParams(location.search).get('order'));
+const sysUrl = g => MODE === 'system' && SYS[g.id] ? ORDER_URL + SYS[g.id] : null;
 const grid = document.getElementById('grid'), chips = document.getElementById('chips');
 function money(v){ return Number.isInteger(v) ? String(v) : v.toFixed(2); }
 // 价格图下面的「更多商品」：items，加上 extras 里有 n 的加购项目
@@ -404,7 +415,9 @@ SHOWN.forEach((g, i) => {
       <div class="extra">${cardItems(g).length ? `<p class="extra-t">${g.items ? '更多商品' : '可加购'}<span>点一下直接下单</span></p>
         <div class="xts">${cardItems(g).map(x => `<button type="button" class="xt" data-game="${g.id}" data-pick="${x.k}"><b>${x.n}</b><span><em${x.m === '代送' ? ' class="ds"' : ''}>${x.m} · ${SYSTXT[x.s]}</em><i>RM${money(x.v)}</i></span></button>`).join('')}</div>${g.items ? `<p class="extra-more">没看到想要的？下单时勾选「充值其他」，客服给你报价。</p>` : ''}`
         : `<p class="extra-none"><b>要充其他商品？</b>皮肤、礼包、月卡等，下单时勾选「充值其他」，客服给你报价。</p>`}</div>
-      <div class="card-foot"><a class="order" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener" aria-label="下单 ${g.name}">下单</a></div>
+      <div class="card-foot">${sysUrl(g)
+        ? `<a class="order" href="${sysUrl(g)}" aria-label="下单 ${g.name}，前往付款">立即下单 · 在线付款</a><a class="order-wa" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener">或 WhatsApp 客服下单</a>`
+        : `<a class="order" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener" aria-label="下单 ${g.name}">下单</a>`}</div>
     </article>`);
   chips.insertAdjacentHTML('beforeend', `<a href="#${g.id}">${g.name}</a>`);
 });
@@ -565,6 +578,7 @@ function drawSheet(){
   const label = !ready ? '请先选择系统' : !canSend ? `请选择${g.card ? '面额' : '金额'}` : tiersAsk ? '发送给客服，问 iOS 价格' : `发送给客服${needSys ? '（' + SYSNAME[st.sys] + '）' : ''}`;
   h += `<a class="sheet-send" ${canSend ? `href="${WA}${encodeURIComponent(lines.join('\n'))}"` : 'aria-disabled="true"'} target="_blank" rel="noopener">
       ${canSend ? WA_SVG : ''}${label}</a>
+    ${sysUrl(g) ? `<a class="sheet-sys" href="${sysUrl(g)}">想自己在线付款？前往自助下单系统 ›</a>` : ''}
     <a class="sheet-more" href="games/${g.page}.html">查看${g.name}充值说明</a>`;
   sheetBody.innerHTML = h;
 }
@@ -587,12 +601,13 @@ grid.addEventListener('click', e => {
   const pk = e.target.closest('[data-pick]');
   if (pk) { const g = GAMES.find(x => x.id === pk.dataset.game), k = pk.dataset.pick; openSheet(g);
     if ((g.items || []).some(x => x.k === k)) st.it[k] = 1; else st.ex[k] = true; drawSheet(); return; }
-  const o = e.target.closest('.order[data-game]'); if (!o) return;
+  const o = e.target.closest('.order[data-game], .order-wa[data-game]'); if (!o) return;
   e.preventDefault(); openSheet(GAMES.find(g => g.id === o.dataset.game));
 });
 // price.html#order-wangzhe 直接打开该游戏的下单弹窗
 const ho = location.hash.match(/^#order-([a-z]+)(?:-(android|ios))?/), hg = ho && GAMES.find(g => g.id === ho[1]);
-if (hg) { openSheet(hg); if (ho[2] && !hg.card) { st.sys = ho[2]; drawSheet(); } }
+if (hg && sysUrl(hg)) location.replace(sysUrl(hg));   // 系统模式：旧的 #order- 链接直接去付款页
+else if (hg) { openSheet(hg); if (ho[2] && !hg.card) { st.sys = ho[2]; drawSheet(); } }
 // price.html#longxi：卡片是脚本生成的，载入后再跳过去
 else if (location.hash.length > 1) { if (FOLDED.some(g => '#' + g.id === location.hash)) expand(); document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
 </script>
