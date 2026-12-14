@@ -67,7 +67,9 @@ a{color:inherit}
 
 
 /* 搜索栏 */
-.find{display:flex;align-items:center;gap:8px;padding-top:10px}
+.find{display:flex;align-items:center;gap:8px;padding-top:10px;max-height:64px;transition:max-height .25s,padding .25s,opacity .2s}
+/* 往下滑时收起搜索框，只留游戏名那一排；回到顶部再出现 */
+.chips.slim .find{max-height:0;padding-top:0;opacity:0;overflow:hidden;visibility:hidden}
 .find label{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 6px 0 14px;height:44px;box-shadow:3px 3px 0 var(--ink)}
 .find svg{flex:none;color:var(--muted)}
 .find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink);height:100%}
@@ -99,15 +101,26 @@ h1{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.25}
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:16px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   box-shadow:0 1px 2px rgba(35,32,29,.04),0 8px 24px -16px rgba(35,32,29,.18)}
-.card-head{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 16px}
 .rank{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted-2);min-width:22px}
-.card-head h2{font-size:17px;font-weight:800;flex:1;line-height:1.35}
+.card-head h2{font-size:17px;font-weight:800;flex:1;line-height:1.35;white-space:nowrap}
 .tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--paper-2);color:var(--muted)}
 .tag.hot{background:var(--red);color:#fff}
+.tag.auto{background:#DCF5E5;color:#11692F}
+/* 自动充值说明横幅：直接写在 HTML 里（不是弹窗），客户和 AI 都看得到 */
+.autonote{margin-top:16px;border:2px solid var(--green);border-radius:16px;background:#F0FAF3;padding:12px 14px;display:grid;gap:8px;box-shadow:3px 3px 0 var(--green)}
+.autonote p{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:var(--ink)}
+.autonote p>span:first-child{flex:none;font-size:18px;line-height:1.3}
+.autonote[hidden]{display:none}
+.autonote b{color:#11692F}
+.autonote a{color:#11692F;font-weight:700;white-space:nowrap}
 .shot{display:block;width:100%;background:var(--paper-2);aspect-ratio:1/1;cursor:zoom-in;border:0;padding:0}
 .shot img{width:100%;height:100%;object-fit:contain}
 .shot .missing{display:flex;height:100%;align-items:center;justify-content:center;color:var(--muted-2);font-size:13px}
 .card-foot{padding:12px 16px 16px}
+/* 容易充错的提醒（例如和平精英：点券 ≠ 绿洲币 / 赛事币） */
+.warn{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;background:#FFF1E3;border:1.5px solid #F3C99A;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.6;color:#7A3E0C}
+.warn b{color:#9A3412}.warn a{color:#9A3412;font-weight:700}
 .more{display:block;text-align:center;font-size:13px;color:inherit;opacity:.75;margin-bottom:10px}
 .more:hover{opacity:1;text-decoration:underline}
 .order{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-decoration:none;
@@ -274,6 +287,10 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
       <span>价格随汇率浮动，以下单报价为准</span>
       <span>客服 11:00 – 22:00</span>
     </div>
+    <div class="autonote" id="autoNote">
+      <p><span>⚡</span><span><b>安卓账号支持自动充值：</b>王者荣耀、和平精英、火影忍者、无畏契约、三角洲行动、QQ飞车，在线付款后自动到账。</span></p>
+      <p><span>🍎</span><span><b>iOS 账号：</b>中国区苹果卡支持自动发卡。<a href="https://order.yzstudio.com.my/buy/apple">前往自助下单 ›</a></span></p>
+    </div>
   </div>
 </header>
 
@@ -391,10 +408,14 @@ const WA = 'https://wa.me/60108326759?text=';
 const ORDER_URL = 'https://order.yzstudio.com.my/buy/';
 const SYS = { wangzhe:'wzry', heping:'hpjy', huoying:'hyrz', wuwei:'wwqy', sanjiaozhou:'sjz', qqfeiche:'qqfc', ios:'apple' };
 // 绿色按钮上写的货币名（「充值点券 · 在线付款」）
-const CUR = { wangzhe:'点券', heping:'点券', huoying:'金币', wuwei:'点券', sanjiaozhou:'三角币', qqfeiche:'点券' };
+/* 容易充错的提醒：显示在卡片的下单按钮上面、下单弹窗最上面 */
+const WARN = { heping: { t:'这里充值的是<b>和平精英点券</b>，不是<b>绿洲币</b>或<b>赛事币</b>。', ask:'绿洲币 / 赛事币需要客服人工处理', wa:'你好，我想充值 和平精英 绿洲币 / 赛事币' } };
+const warnBox = g => WARN[g.id] ? `<div class="warn"><span>⚠️</span><span>${WARN[g.id].t}${WARN[g.id].ask}，<a href="${WA}${encodeURIComponent(WARN[g.id].wa)}" target="_blank" rel="noopener">WhatsApp 找客服 ›</a></span></div>` : '';
+const CUR = { wangzhe:'点券', heping:'点券', huoying:'点券 / 金币', wuwei:'点券', sanjiaozhou:'三角币', qqfeiche:'点券' };
 const topupTxt = g => g.card ? '购买苹果卡' : '充值' + (CUR[g.id] || (g.u === '点券' ? '点券' : '游戏币'));
 const MODE = (q => q === 'wa' || q === 'whatsapp' ? 'whatsapp' : q === 'system' ? 'system' : window.YZ_ORDER_MODE === 'system' ? 'system' : 'whatsapp')(new URLSearchParams(location.search).get('order'));
 const sysUrl = g => MODE === 'system' && SYS[g.id] ? ORDER_URL + SYS[g.id] : null;
+if (MODE !== 'system') document.getElementById('autoNote').hidden = true;   // 切回 WhatsApp 时，不显示自动充值说明
 const grid = document.getElementById('grid'), chips = document.getElementById('chips');
 function money(v){ return Number.isInteger(v) ? String(v) : v.toFixed(2); }
 // 价格图下面的「更多商品」：items，加上 extras 里有 n 的加购项目
@@ -412,7 +433,7 @@ SHOWN.forEach((g, i) => {
       <div class="card-head">
         <span class="rank">${String(i+1).padStart(2,'0')}</span>
         <h2>${g.name}</h2>
-        <span class="tag${g.hot ? ' hot' : ''}">${g.hot ? '热门 · ' : ''}${g.tag}</span>
+        ${sysUrl(g) ? `<span class="tag auto">⚡ ${g.card ? '自动发卡' : '安卓自动到账'}</span>` : ''}<span class="tag${g.hot ? ' hot' : ''}">${g.hot ? '热门 · ' : ''}${g.tag}</span>
       </div>
       ${g.img ? `<button class="shot" type="button" aria-label="放大 ${g.name} 价格表">
         <img src="image/price/${g.img}?v=20261210" alt="${g.name}（${g.tag}）充值价格表，RM${money(Math.min(...Object.values(g.p).filter(v => v != null)))} 起" loading="${i < 2 ? 'eager' : 'lazy'}"
@@ -421,7 +442,7 @@ SHOWN.forEach((g, i) => {
       <div class="extra">${cardItems(g).length ? `<p class="extra-t">${g.items ? '更多商品' : '可加购'}<span>客服人工处理</span></p>
         <div class="xts">${cardItems(g).map(x => `<button type="button" class="xt" data-game="${g.id}" data-pick="${x.k}"><b>${x.n}</b><span><em${x.m === '代送' ? ' class="ds"' : ''}>${x.m} · ${SYSTXT[x.s]}</em><i>RM${money(x.v)}</i></span></button>`).join('')}</div>${g.items ? `<p class="extra-more">没看到想要的？下单时勾选「充值其他」，客服给你报价。</p>` : ''}`
         : `<p class="extra-none"><b>要充其他商品？</b>皮肤、礼包、月卡等，下单时勾选「充值其他」，客服给你报价。</p>`}</div>
-      <div class="card-foot">${sysUrl(g)
+      <div class="card-foot">${warnBox(g)}${sysUrl(g)
         ? `<a class="order" href="${sysUrl(g)}" aria-label="${topupTxt(g)}，前往付款">${topupTxt(g)} · 在线付款</a><a class="order-wa" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener">或 WhatsApp 客服下单</a>`
         : `<a class="order" href="${WA}${msg}" data-game="${g.id}" target="_blank" rel="noopener" aria-label="下单 ${g.name}">下单</a>`}</div>
     </article>`);
@@ -481,6 +502,11 @@ chips.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) 
   const g = FOLDED.find(x => '#' + x.id === a.getAttribute('href'));
   if (g && !expanded) { e.preventDefault(); expand(); document.getElementById(g.id).scrollIntoView(); history.replaceState(null, '', '#' + g.id); } });
 find.addEventListener('input', doFind);
+// 搜索框只在页面上方出现：往下滑收起（正在输入或有搜索字时不收）
+const chipsNav = document.querySelector('.chips');
+function slim(){ const y = scrollY, on = chipsNav.classList.contains('slim'), keep = document.activeElement === find || find.value;
+  if (!on && y > 200 && !keep) chipsNav.classList.add('slim'); else if (on && (y < 80 || keep)) chipsNav.classList.remove('slim'); }
+addEventListener('scroll', slim, { passive:true }); find.addEventListener('focus', slim); slim();
 find.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find.blur(); document.querySelector('.card:not([hidden]), #none:not([hidden])')?.scrollIntoView({behavior:'smooth'}); } });
 findBox.querySelector('.clr').addEventListener('click', () => { find.value = ''; doFind(); find.focus(); });
 
@@ -556,6 +582,7 @@ function drawItems(){
   const on = list.filter(x => st.it[x.k]);
   let h = sysUrl(g) ? `<a class="sheet-topup" href="${sysUrl(g)}"><span><b>要${topupTxt(g)}？</b>点这里去自助下单系统，在线付款、自动到账</span><i>${topupTxt(g)} ›</i></a>`
     : `<a class="sheet-topup" href="#" data-full="1"><span><b>要${topupTxt(g)}？</b>点这里选金额</span><i>${topupTxt(g)} ›</i></a>`;
+  h += warnBox(g);
   h += `<p class="ios-note" style="margin-bottom:12px">这些商品由客服<b>人工处理</b>：选好后发 WhatsApp 给客服，客服会跟你确认、收款、处理。</p>`;
   h += sysBlock(g, '代送 / 代充要用你的游戏账号，请选你<b>建游戏角色时用的手机</b>。不确定的话先问客服。');
   h += `<div class="${ready ? '' : 'locked'}"><div class="sheet-lbl">${needSys ? '② ' : ''}选择商品<span class="multi-tip">可多选</span></div><div class="amts items">` + list.map(x => { const no = needSys && x.s === 'android' && st.sys === 'ios';
@@ -578,7 +605,7 @@ function drawSheet(){
   const other = !g.card && st.other;
   const iosAsk = !other && needSys && st.sys === 'ios' && !g.both;          // iOS 没有公开价 → 问客服
   const picked = Object.keys(g.p).filter(d => st.q[d] > 0);
-  let h = '';
+  let h = warnBox(g);
   h += sysBlock(g);
   // 金额
   h += `<div class="${ready ? '' : 'locked'}"><div class="sheet-lbl">${needSys ? '② ' : ''}${g.card ? '面额' : '金额'}<span class="multi-tip">可多选</span></div>`;
