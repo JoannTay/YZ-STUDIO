@@ -58,7 +58,8 @@ a{color:inherit}
   padding:7px 14px;border-radius:999px;white-space:nowrap}
 
 /* chips nav */
-.chips{position:sticky;top:56px;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.chips{position:sticky;top:56px;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);
+  transition:transform .42s cubic-bezier(.22,1,.36,1);will-change:transform}
 #chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
 #chips::-webkit-scrollbar{display:none}
 .chips a{flex:none;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink);
@@ -67,9 +68,11 @@ a{color:inherit}
 
 
 /* 搜索栏 */
-.find{display:flex;align-items:center;gap:8px;padding-top:10px;max-height:64px;transition:max-height .25s,padding .25s,opacity .2s}
-/* 往下滑时收起搜索框，只留游戏名那一排；回到顶部再出现 */
-.chips.slim .find{max-height:0;padding-top:0;opacity:0;overflow:hidden;visibility:hidden}
+.find{display:flex;align-items:center;gap:8px;padding-top:10px;transition:opacity .3s ease,transform .42s cubic-bezier(.22,1,.36,1)}
+/* 往下滑时搜索框滑进顶栏后面（整排往上移，不改变页面高度，所以内容不会跳），只留游戏名那一排；回到顶部再滑出来 */
+.chips.slim{transform:translateY(calc(-1 * var(--findH, 54px)))}
+.chips.slim .find{opacity:0;transform:scale(.97);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.chips,.find{transition:none}}
 .find label{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 6px 0 14px;height:44px;box-shadow:3px 3px 0 var(--ink)}
 .find svg{flex:none;color:var(--muted)}
 .find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink);height:100%}
@@ -150,6 +153,14 @@ h1{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.25}
 .game-links{list-style:none;padding:0;margin:16px 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .game-links a{display:block;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 .game-links a:hover{border-color:var(--ink)}
+/* 各游戏介绍链接：平时折叠（给 Google / AI 读的链接仍在网页里） */
+.gl{margin-bottom:32px;border:1.5px solid var(--line-2);border-radius:14px;background:var(--card);padding:0 16px}
+.gl summary{cursor:pointer;list-style:none;position:relative;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding:14px 26px 14px 0;font-weight:700;font-size:15px}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:'▾';position:absolute;right:2px;top:14px;transition:transform .25s}
+.gl[open] summary::after{transform:rotate(180deg)}
+.gl summary small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.gl .game-links{margin:8px 0 16px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btns a{flex:1 1 220px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;border-radius:14px;padding:14px 18px}
 .btn-home{background:var(--red);color:#fff}
@@ -284,7 +295,6 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
     <p class="lead">按热门排序。在上方搜索或点游戏名，就能直接跳到价格表；点价格图可以放大看。</p>
     <div class="notes">
       <span>马币付款 DuitNow / Bank / TNG</span>
-      <span>价格随汇率浮动，以下单报价为准</span>
       <span>客服 11:00 – 22:00</span>
     </div>
     <div class="autonote" id="autoNote">
@@ -308,7 +318,8 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
 
 <section class="more-sec">
   <div class="wrap">
-    <h2>各游戏价格详情</h2>
+    <details class="gl">
+    <summary>查看各游戏充值介绍<small>价格、充值流程、常见问题</small></summary>
     <p>每个游戏都有独立页面，写着全部面额的马币价格、充值流程和常见问题：</p>
     <ul class="game-links">
       <li><a href="/games/wangzherongyao.html">王者荣耀点券充值价格</a></li>
@@ -325,6 +336,7 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
       <li><a href="/games/alipay.html">支付宝充值（马币付款）</a></li>
       <li><a href="/games/wechatpay.html">微信支付充值（马币付款）</a></li>
     </ul>
+    </details>
     <h2>想了解更多？</h2>
     <p>主页有全部支持的游戏、充值流程和常见问题。找不到你玩的游戏，也可以直接 WhatsApp 问我们。</p>
     <div class="btns">
@@ -506,6 +518,8 @@ find.addEventListener('input', doFind);
 const chipsNav = document.querySelector('.chips');
 function slim(){ const y = scrollY, on = chipsNav.classList.contains('slim'), keep = document.activeElement === find || find.value;
   if (!on && y > 200 && !keep) chipsNav.classList.add('slim'); else if (on && (y < 80 || keep)) chipsNav.classList.remove('slim'); }
+const setFindH = () => chipsNav.style.setProperty('--findH', findBox.offsetHeight + 'px');
+setFindH(); addEventListener('resize', setFindH);
 addEventListener('scroll', slim, { passive:true }); find.addEventListener('focus', slim); slim();
 find.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find.blur(); document.querySelector('.card:not([hidden]), #none:not([hidden])')?.scrollIntoView({behavior:'smooth'}); } });
 findBox.querySelector('.clr').addEventListener('click', () => { find.value = ''; doFind(); find.focus(); });
