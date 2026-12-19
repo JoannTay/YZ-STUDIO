@@ -246,6 +246,22 @@ html[lang^="zh"] .lang-toggle [data-l="zh"],html[lang="en"] .lang-toggle [data-l
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
 .btn.ghost:hover{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--moon)}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* 自助充值按钮：月亮橘，和 WhatsApp 绿色区分 */
+.btn.self{background:var(--moon);color:var(--ink);box-shadow:var(--pop)}
+.btn.self:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn.self:active{box-shadow:1px 1px 0 var(--ink)}
+@media(max-width:520px){.hero-cta .btn.self{flex-basis:100%}}
+
+/* ---------- 自助充值总入口 ---------- */
+.self-sec{padding:56px 0 0}
+.self-card{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:28px 30px;box-shadow:6px 6px 0 var(--moon)}
+.self-card h2{font-family:var(--title);font-weight:900;font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin-top:10px}
+.self-card p{margin-top:10px;color:var(--muted);line-height:1.7}
+.self-list{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px}
+.self-list li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.6}
+.self-list b{flex:none;font-size:12.5px;font-weight:800;background:var(--moon-soft);color:var(--ink);border-radius:8px;padding:2px 9px}
+.btn.self.big{padding:16px 30px;font-size:17px;justify-content:center}
+@media(max-width:720px){.self-card{grid-template-columns:1fr;padding:22px 20px}.btn.self.big{width:100%}}
 
 /* ---------- intro + partners ---------- */
 .intro{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:center}
