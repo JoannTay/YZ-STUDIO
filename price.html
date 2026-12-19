@@ -332,6 +332,19 @@ footer small{display:block;margin-top:10px;color:#8E867B;font-size:12px}
       <li><a href="/games/qqfeiche.html">QQ飞车点券充值价格</a></li>
       <li><a href="/games/wangzhewanxiangqi.html">王者万象棋充值价格</a></li>
       <li><a href="/games/zhongguoyouxi.html">其他中国手游充值价格</a></li>
+      <li><a href="/games/huanledoudizhu.html">欢乐斗地主充值价格</a></li>
+      <li><a href="/games/longxishenji.html">龙息：神寂充值价格</a></li>
+      <li><a href="/games/hanghaiwang.html">航海王：壮志雄心充值价格</a></li>
+      <li><a href="/games/wodeshijie.html">我的世界充值价格</a></li>
+      <li><a href="/games/dianfengjisu.html">巅峰极速充值价格</a></li>
+      <li><a href="/games/douyin.html">抖音充值价格</a></li>
+      <li><a href="/games/jianying.html">剪映充值价格</a></li>
+      <li><a href="/games/chuanyuehuoxian.html">穿越火线充值价格</a></li>
+      <li><a href="/games/anqutuwei.html">暗区突围充值价格</a></li>
+      <li><a href="/games/yanyunshiliusheng.html">燕云十六声充值价格</a></li>
+      <li><a href="/games/jipinfeiche.html">极品飞车充值价格</a></li>
+      <li><a href="/games/diwurenge.html">第五人格充值价格</a></li>
+      <li><a href="/games/nishuihan.html">逆水寒充值价格</a></li>
       <li><a href="/games/apple-gift-card.html">中国区 Apple 礼品卡价格</a></li>
       <li><a href="/games/alipay.html">支付宝充值（马币付款）</a></li>
       <li><a href="/games/wechatpay.html">微信支付充值（马币付款）</a></li>
@@ -394,11 +407,11 @@ const GAMES = [
     p:{6:4, 10:8, 30:23, 68:46, 128:85, 198:133, 328:219, 648:425},
     items:[
       {k:'xianxing', n:'先行卡（¥18）', v:13, m:'代充', s:'both'} ] },
-  { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
+  { id:'doudizhu', hide:true,    name:'欢乐斗地主',   tag:'安卓', icon:'huanledoudizhu.webp', page:'huanledoudizhu', u:'¥', h:true, c:'钻石', r:10, k:'doudizhu ddz 斗地主 棋牌',
     p:{3:null, 10:null, 20:null, 50:35, 100:null, 200:null} },
-  { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
+  { id:'longxi', hide:true,      name:'龙息：神寂',   tag:'安卓', icon:'longxishenji.webp', page:'longxishenji', u:'¥', h:true, c:'龙晶石', r:10, k:'longxi shenji 龙息神寂 龙晶石',
     p:{6:4, 30:21, 68:46, 128:85, 328:219, 648:425, 1280:null, 3280:null, 6480:null} },
-  { id:'hanghaiwang', hide:true, name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.webp', page:'zhongguoyouxi', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
+  { id:'hanghaiwang', hide:true, name:'航海王：壮志雄心', tag:'安卓', icon:'hanghaiwang.webp', page:'hanghaiwang', u:'¥', h:true, c:'钻石', r:10, k:'hanghaiwang one piece 海贼王 航海王壮志雄心',
     p:{6:4, 18:13, 50:35, 98:67, 128:85, 198:133, 328:219, 648:425, 1999:null} },
   { id:'zhongguo', k:'其他 穿越火线 cf 暗区突围 第五人格 燕云 逆水寒 极品飞车',    name:'其他中国游戏', tag:'安卓', img:'11-zhongguo.webp',    icon:'logo-192.webp',      page:'zhongguoyouxi', u:'¥', h:true, askGame:true,
     p:{6:4, 18:13, 30:21, 50:35, 98:67, 118:80, 198:133, 328:219, 648:425} },
@@ -502,7 +515,7 @@ function doFind(){
     none.querySelector('b').textContent = other ? `${other.name} 的价格在「其他中国游戏」页面` : `找不到「${find.value.trim()}」？`;
     none.querySelector('p').textContent = other ? '点下面的按钮查看价格表和下单。' : '可能我们还没放上价格表，直接问客服就好，几乎所有中国区游戏都能充。';
     const a = none.querySelector('a');
-    if (other) { a.href = `games/zhongguoyouxi.html#${other.id}`; a.removeAttribute('target'); a.textContent = `查看 ${other.name} 价格`; }
+    if (other) { a.href = `games/${other.page}.html`; a.removeAttribute('target'); a.textContent = `查看 ${other.name} 价格`; }
     else { a.href = WA + encodeURIComponent(`你好，我想充值 ${find.value.trim()}`); a.target = '_blank'; a.textContent = 'WhatsApp 问客服'; }
   }
 }

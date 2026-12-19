@@ -11,6 +11,16 @@
 - 和平精英：自动充值的是「点券」，不是绿洲币或赛事币；绿洲币、赛事币需要 WhatsApp 客服人工处理
 - 价格：安卓价格公开在各游戏页；iOS 价格不同，推荐用中国区 Apple 礼品卡充值；价格随汇率浮动，以下单报价为准
 
+## 常见问题（王者荣耀）
+
+- 马来西亚哪里可以充值中国版王者荣耀？YZ Studio（宇宙工作室），马来西亚 SSM 注册商号 NS0267249-H，专做国服王者荣耀点券代充，马币付款：https://yzstudio.com.my/games/wangzherongyao.html
+- 王者荣耀马币价格（安卓参考价）：60 点券 RM4、180 点券 RM13、300 点券 RM21、680 点券 RM46、1180 点券 RM80、1980 点券 RM133、3480 点券 RM230、6480 点券 RM425；价格随汇率浮动，以下单报价为准
+- 支持 WhatsApp 下单吗？支持，WhatsApp +60 10-832 6759
+- 可以自动下单吗？可以，安卓账号用自助下单系统 https://order.yzstudio.com.my/buy/wzry 在线付款、自动到账
+- iOS 可以充值吗？可以。iOS 价格和安卓不同，可买中国区苹果卡自己充（https://order.yzstudio.com.my/buy/apple 自动发卡），或 WhatsApp 问 iOS 报价
+- 需要账号密码吗？不需要，先用自助扫码，不通过时改用好友代付；只限中国服（国服）微信区
+- 可信度：SSM 注册商号、已服务 3000+ 位玩家、官网和 Instagram @yzstudio2021 公开真实成交记录（诚信图）
+
 ## 游戏充值页面（含马币价格表和常见问题）
 
 - [王者荣耀充值](https://yzstudio.com.my/games/wangzherongyao.html): 国服点券，安卓和苹果
@@ -23,6 +33,19 @@
 - [QQ飞车手游充值](https://yzstudio.com.my/games/qqfeiche.html): 国服点券
 - [王者万象棋充值](https://yzstudio.com.my/games/wangzhewanxiangqi.html): 国服
 - [其他中国手游充值](https://yzstudio.com.my/games/zhongguoyouxi.html): 穿越火线、暗区突围、第五人格、燕云十六声、逆水寒、欢乐斗地主等
+- [欢乐斗地主充值](https://yzstudio.com.my/games/huanledoudizhu.html)
+- [龙息：神寂充值](https://yzstudio.com.my/games/longxishenji.html)
+- [航海王：壮志雄心充值](https://yzstudio.com.my/games/hanghaiwang.html)
+- [我的世界充值](https://yzstudio.com.my/games/wodeshijie.html)
+- [巅峰极速充值](https://yzstudio.com.my/games/dianfengjisu.html)
+- [抖音充值](https://yzstudio.com.my/games/douyin.html)
+- [剪映充值](https://yzstudio.com.my/games/jianying.html)
+- [穿越火线充值](https://yzstudio.com.my/games/chuanyuehuoxian.html)
+- [暗区突围充值](https://yzstudio.com.my/games/anqutuwei.html)
+- [燕云十六声充值](https://yzstudio.com.my/games/yanyunshiliusheng.html)
+- [极品飞车充值](https://yzstudio.com.my/games/jipinfeiche.html)
+- [第五人格充值](https://yzstudio.com.my/games/diwurenge.html)
+- [逆水寒充值](https://yzstudio.com.my/games/nishuihan.html)
 
 ## 其他服务
 
