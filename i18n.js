@@ -73,6 +73,7 @@
     "诚信图": "Real orders",
     "真实成交记录截图，点击可放大查看。": "Screenshots of real completed orders. Tap to enlarge.",
     "查看更多": "See more",
+    "查看更多诚信图": "See more order proofs",
     "做了几年，还在做。": "Years in, still going.",
     "代充这行来来去去的人很多，我们能一直做下去，靠的是诚信经营。": "Many top-up sellers come and go. We're still here because we do business honestly.",
     "正规注册": "Registered business",

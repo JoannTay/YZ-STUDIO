@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>诚信图｜YZ Studio 真实成交记录</title>
+<meta name="description" content="YZ Studio 宇宙工作室真实成交记录：王者荣耀、和平精英、火影忍者、无畏契约、苹果卡、转系统、人脸识别、代付。付款收据 + 聊天截图，按游戏分类浏览。">
+<link rel="canonical" href="https://yzstudio.com.my/chengxin.html">
+<meta property="og:url" content="https://yzstudio.com.my/chengxin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YZ Studio">
+<meta property="og:title" content="YZ Studio｜诚信图 · 真实成交记录">
+<meta property="og:description" content="付款收据 + 聊天截图，按游戏分类浏览。">
+<meta property="og:locale" content="zh_MY">
+<style>
+:root{--paper:#fff9ef;--ink:#201c16;--orange:#f5a623;--line:#dfd4c3;--mute:#766e62}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9dfd0}
+.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-weight:900;letter-spacing:.08em}
+.brand img{width:38px;height:38px;border-radius:50%}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;font-weight:700}
+.back{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700;box-shadow:2px 3px var(--ink);background:#fff}
+.hero{padding:38px 0 8px}
+.crumb{font-size:11px;color:#8a7e6b;margin-bottom:16px}
+.crumb a{color:inherit}
+.hero h1{font:700 clamp(38px,6vw,66px)/1.05 Georgia,"Noto Serif SC","Microsoft YaHei",serif;letter-spacing:-.04em;margin:0}
+.hero h1 em{color:#df9013;font-style:normal}
+.hero p{color:var(--mute);font-size:14px;line-height:1.8;margin:12px 0 0}
+.hero p b{color:var(--ink)}
+
+/* 分类筛选 */
+.chips{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0 12px;margin-top:22px;border-bottom:1px solid var(--line)}
+.chips .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.chips .row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--ink);background:#fff;border-radius:30px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:2px 2px var(--ink);transition:background .15s,transform .15s}
+.chip.on{background:var(--orange)}
+.chip:active{transform:translateY(1px)}
+
+/* 横向滑动栏 */
+.lane{padding:24px 0 30px;border-top:1px solid var(--line)}
+.lane:first-child{border-top:0}
+.lane header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.lane small{font:700 9px ui-monospace,Consolas,monospace;letter-spacing:.15em;color:#aa781d}
+.lane h2{font:700 22px Georgia,"Noto Serif SC","Microsoft YaHei",serif;margin:5px 0 0}
+.lane h2 i{font:700 12px "PingFang SC","Microsoft YaHei",sans-serif;font-style:normal;color:var(--mute);margin-left:8px}
+.arrows{display:flex;gap:8px;flex:0 0 auto}
+.arrows button{width:35px;height:35px;background:#fff;border:1.5px solid var(--ink);border-radius:50%;font-size:17px;box-shadow:2px 3px var(--ink);cursor:pointer;line-height:1}
+.arrows button:hover{background:var(--orange)}
+.track{display:flex;gap:19px;overflow-x:auto;scroll-snap-type:x mandatory;padding:9px 8px 22px;scrollbar-width:thin;scrollbar-color:#e3a435 #f2e8d9}
+.card{position:relative;flex:0 0 200px;aspect-ratio:9/16;padding:6px;background:#fff;border:1.5px solid var(--ink);border-radius:13px;box-shadow:3px 4px var(--ink);scroll-snap-align:start;transform:rotate(var(--tilt,-2deg));transition:transform .22s,box-shadow .22s;cursor:zoom-in;overflow:hidden}
+.card:nth-child(4n+2){--tilt:2deg;margin-top:10px}
+.card:nth-child(4n+3){--tilt:-1.2deg;margin-top:3px}
+.card:nth-child(4n){--tilt:1.4deg;margin-top:13px}
+.card:hover{transform:rotate(0) translateY(-6px);box-shadow:5px 9px var(--ink);z-index:1}
+.card img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;border-radius:8px;background:#fff4df}
+.more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--orange);cursor:pointer;font-weight:900;text-align:center}
+.more b{font-size:34px;line-height:1}
+.more span{font-size:13px}
+.more em{font-style:normal;font-size:11px;border:1.5px solid var(--ink);border-radius:20px;padding:4px 10px;background:#fff;margin-top:4px}
+
+/* 单一分类：网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;padding:22px 4px 34px}
+.grid .card{flex:none;width:auto;margin-top:0!important}
+
+.cta{margin:10px 0 30px;padding:24px;border:1.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 5px var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.cta h3{margin:0;font:700 20px Georgia,"Noto Serif SC","Microsoft YaHei",serif}
+.cta p{margin:6px 0 0;color:var(--mute);font-size:13px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;border:2px solid var(--ink);border-radius:30px;padding:11px 18px;box-shadow:2px 3px var(--ink)}
+.cta a.wa{background:#25d366}
+.cta a.self{background:var(--orange)}
+.footer{padding:20px 0 34px;font-size:11px;color:#80786d;border-top:1px dashed var(--line)}
+
+/* 放大查看 */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,16,10,.92);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,560px);max-height:86vh;border-radius:10px;background:#fff4df;user-select:none;-webkit-user-drag:none}
+.lb .x,.lb .pv,.lb .nx{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:2px 3px #000;line-height:1}
+.lb .x{top:14px;right:14px}
+.lb .pv{left:14px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:.05em}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 26px)}
+  .nav{height:62px}
+  .hero{padding:26px 0 4px}
+  .card{flex-basis:160px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .lb .pv,.lb .nx{display:none}
+  .cta{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="/"><img src="/image/logo-192.webp" width="38" height="38" alt="YZ Studio logo"><span>YZ STUDIO<small>宇宙工作室</small></span></a>
+  <a class="back" href="/">← 返回官网</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="crumb"><a href="/">官网首页</a>　/　诚信图</div>
+    <h1>真实记录，<br><em>安心可见。</em></h1>
+  </section>
+
+  <nav class="chips" aria-label="按游戏筛选"><div class="row" id="chips"></div></nav>
+  <div id="list"></div>
+
+  <section class="cta">
+    <div><h3>需要充值的话，随时找我们</h3><p>安卓、iOS 都能充值，有问题随时 WhatsApp 客服（11:00 – 22:00）。</p></div>
+    <div class="btns">
+      <a class="self" href="https://order.yzstudio.com.my/">⚡ 自助充值</a>
+      <a class="wa" href="https://wa.me/60108326759" target="_blank" rel="noopener">WhatsApp 客服</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">YZ Studio · 宇宙工作室 · SSM NS0267249-H</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大查看">
+  <img id="lbImg" alt="">
+  <button class="x" aria-label="关闭">×</button>
+  <button class="pv" aria-label="上一张">‹</button>
+  <button class="nx" aria-label="下一张">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script src="/chengxin-data.js"></script>
+<script>
+(function(){
+  var CATS = [
+    ['wangzhe','王者荣耀'],['heping','和平精英'],['huoying','火影忍者'],['wuwei','无畏契约'],
+    ['apple','苹果卡'],['zhuan','转系统'],['face','人脸识别'],['daifu','代付 / 支付宝'],['other','其他游戏']
+  ];
+  var NAME = {}; CATS.forEach(function(c){ NAME[c[0]] = c[1]; });
+  var LANE_MAX = 12;
+  var all = (window.YZ_PROOFS || []).filter(function(p){ return NAME[p[1]]; });
+  var by = {}; all.forEach(function(p){ (by[p[1]] = by[p[1]] || []).push(p[0]); });
+  var cats = CATS.filter(function(c){ return by[c[0]]; });
+
+  var T = function(id){ return '/image/chengxin/t/' + id + '.webp'; };
+  var F = function(id){ return '/image/chengxin/f/' + id + '.webp'; };
+  var $ = function(id){ return document.getElementById(id); };
+
+  // 筛选按钮
+  $('chips').innerHTML = '<button class="chip" data-c="all">全部</button>' +
+    cats.map(function(c){ return '<button class="chip" data-c="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+
+  function card(id, cat){
+    return '<div class="card" data-id="' + id + '" data-cat="' + cat + '"><img loading="lazy" decoding="async" width="400" height="711" src="' + T(id) + '" alt="YZ Studio ' + NAME[cat] + ' 成交记录"></div>';
+  }
+
+  function render(c){
+    var h = '';
+    if (c === 'all') {
+      cats.forEach(function(k, n){
+        var ids = by[k[0]];
+        h += '<section class="lane"><header><div><small>ORDER ARCHIVE · ' + String(n + 1).padStart(2, '0') + '</small><h2>' + k[1] + '</h2></div>' +
+          '<div class="arrows"><button aria-label="向左滑动" data-mv="-1">←</button><button aria-label="向右滑动" data-mv="1">→</button></div></header><div class="track">';
+        ids.slice(0, LANE_MAX).forEach(function(id){ h += card(id, k[0]); });
+        if (ids.length > LANE_MAX) h += '<div class="card more" data-go="' + k[0] + '"><b>→</b><span>还有更多' + k[1] + '</span><em>看更多</em></div>';
+        h += '</div></section>';
+      });
+    } else {
+      h = '<section class="lane"><header><div><small>ORDER ARCHIVE</small><h2>' + NAME[c] + '<i>越前面越新</i></h2></div></header><div class="grid">' +
+        by[c].map(function(id){ return card(id, c); }).join('') + '</div></section>';
+    }
+    $('list').innerHTML = h;
+    [].forEach.call(document.querySelectorAll('.chip'), function(b){ b.classList.toggle('on', b.dataset.c === c); });
+    var on = document.querySelector('.chip.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'});
+  }
+
+  function pick(c, scroll){
+    if (c !== 'all' && !by[c]) c = 'all';
+    render(c);
+    history.replaceState(null, '', c === 'all' ? location.pathname : '#' + c);
+    if (scroll) window.scrollTo({top: $('chips').offsetTop - 2, behavior: 'smooth'});
+  }
+
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (b) pick(b.dataset.c, true);
+  });
+
+  // 放大查看
+  var lb = $('lb'), cur = [], idx = 0, lastFocus = null;
+  function show(){
+    $('lbImg').src = F(cur[idx][0]);
+    $('lbImg').alt = 'YZ Studio ' + NAME[cur[idx][1]] + ' 成交记录';
+    $('lbCap').textContent = NAME[cur[idx][1]] + ' · 左右滑动看更多';
+    [idx - 1, idx + 1].forEach(function(i){ if (cur[i]) (new Image()).src = F(cur[i][0]); });
+  }
+  function open(id, cat){
+    cur = by[cat].map(function(x){ return [x, cat]; });
+    idx = by[cat].indexOf(id);
+    lastFocus = document.activeElement;
+    lb.classList.add('on'); document.body.style.overflow = 'hidden'; show();
+    lb.querySelector('.x').focus();
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; $('lbImg').removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+  function step(d){ idx = (idx + d + cur.length) % cur.length; show(); }
+
+  $('list').addEventListener('click', function(e){
+    var mv = e.target.closest('[data-mv]');
+    if (mv) { var t = mv.closest('.lane').querySelector('.track'); t.scrollBy({left: mv.dataset.mv * t.clientWidth * .8, behavior: 'smooth'}); return; }
+    var go = e.target.closest('[data-go]'); if (go) { pick(go.dataset.go, true); return; }
+    var c = e.target.closest('.card[data-id]'); if (c) open(c.dataset.id, c.dataset.cat);
+  });
+  lb.addEventListener('click', function(e){
+    if (e.target.closest('.x') || e.target === lb) close();
+    else if (e.target.closest('.pv')) step(-1);
+    else if (e.target.closest('.nx') || e.target.id === 'lbImg') step(1);
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+  var sx = null, sy = null;
+  lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); }
+    else if (dy > 90) close();
+  }, {passive:true});
+
+  pick((location.hash || '').slice(1) || 'all', false);
+  window.addEventListener('hashchange', function(){ pick(location.hash.slice(1) || 'all', true); });
+})();
+</script>
+</body>
+</html>
